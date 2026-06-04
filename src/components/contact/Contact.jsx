@@ -6,18 +6,62 @@ import { SECTION_HEADINGS } from '../../utill/Sections'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle')
+  const formspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT
 
   const onChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value })
+    if (status !== 'idle') {
+      setStatus('idle')
+    }
   }
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault()
-    setSent(true)
-    setForm({ name: '', email: '', subject: '', message: '' })
-    setTimeout(() => setSent(false), CONTACT_COPY.doneTimeout)
+
+    if (!formspreeEndpoint) {
+      setStatus('missing')
+      return
+    }
+
+    setStatus('sending')
+
+    try {
+      const response = await fetch(formspreeEndpoint, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          subject: form.subject,
+          message: form.message,
+          _replyto: form.email,
+          _subject: form.subject,
+        }),
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to send message')
+      }
+
+      setStatus('sent')
+      setForm({ name: '', email: '', subject: '', message: '' })
+      setTimeout(() => setStatus('idle'), CONTACT_COPY.doneTimeout)
+    } catch {
+      setStatus('error')
+    }
   }
+
+  const submitLabel = {
+    idle: CONTACT_COPY.submitIdle,
+    sending: CONTACT_COPY.submitSending,
+    sent: CONTACT_COPY.submitDone,
+    error: CONTACT_COPY.submitIdle,
+    missing: CONTACT_COPY.submitIdle,
+  }[status]
 
   return (
     <section id="contact" className="section contact">
@@ -88,9 +132,12 @@ export default function Contact() {
                 required
               />
             </label>
-            <button type="submit" className="btn btn-primary">
-              {sent ? CONTACT_COPY.submitDone : CONTACT_COPY.submitIdle}
+            <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
+              {submitLabel}
             </button>
+            {status === 'sent' && <p className="form-status success">{CONTACT_COPY.submitSuccess}</p>}
+            {status === 'error' && <p className="form-status error">{CONTACT_COPY.submitError}</p>}
+            {status === 'missing' && <p className="form-status error">{CONTACT_COPY.configMissing}</p>}
           </form>
         </div>
       </div>

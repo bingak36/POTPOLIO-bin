@@ -27,56 +27,80 @@ export default function Header() {
     }
   }, [open])
 
+  useEffect(() => {
+    const closeWithEscape = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+
+    window.addEventListener('keydown', closeWithEscape)
+    return () => window.removeEventListener('keydown', closeWithEscape)
+  }, [])
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 721px)')
+    const closeDesktopMenu = (event) => {
+      if (event.matches) setOpen(false)
+    }
+
+    media.addEventListener('change', closeDesktopMenu)
+    return () => media.removeEventListener('change', closeDesktopMenu)
+  }, [])
+
   const toggleTheme = () => {
     setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
   }
 
   return (
-    <header className="header">
-      <div className="container header-inner">
-        <NavLink to="/" className="logo" onClick={() => setOpen(false)} end>
-          <span className="logo-dot" />
-          송.현빈
-        </NavLink>
+    <>
+      <header className="header">
+        <div className="container header-inner">
+          <NavLink to="/" className="logo" onClick={() => setOpen(false)} end>
+            <span className="logo-dot" />
+            송.현빈
+          </NavLink>
 
-        <div className="header-right">
-          <nav className={`nav ${open ? 'nav-open' : ''}`}>
-            {NAV.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+          <div className="header-right">
+            <nav id="main-navigation" className={`nav ${open ? 'nav-open' : ''}`}>
+              {NAV.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  onClick={() => setOpen(false)}
+                  className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+
+            <div className="header-tools">
+              <button
+                type="button"
+                className="theme-toggle"
+                aria-label={theme === 'dark' ? '라이트 모드로 변경' : '다크 모드로 변경'}
+                onClick={toggleTheme}
               >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
+                <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+              </button>
 
-          <div className="header-tools">
-            <button
-              type="button"
-              className="theme-toggle"
-              aria-label={theme === 'dark' ? '라이트 모드로 변경' : '다크 모드로 변경'}
-              onClick={toggleTheme}
-            >
-              <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
-            </button>
-
-            <button
-              className={`hamburger ${open ? 'is-open' : ''}`}
-              aria-label="메뉴 열기"
-              aria-expanded={open}
-              onClick={() => setOpen((v) => !v)}
-            >
-              <span /><span /><span />
-            </button>
+              <button
+                type="button"
+                className={`hamburger ${open ? 'is-open' : ''}`}
+                aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
+                aria-controls="main-navigation"
+                aria-expanded={open}
+                onClick={() => setOpen((v) => !v)}
+              >
+                <span aria-hidden="true" />
+                <span aria-hidden="true" />
+                <span aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
-
-        {open && <div className="nav-backdrop" onClick={() => setOpen(false)} />}
-      </div>
-    </header>
+      </header>
+      {open && <div className="nav-backdrop" onClick={() => setOpen(false)} />}
+    </>
   )
 }

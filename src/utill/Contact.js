@@ -15,6 +15,10 @@ export const CONTACT_COPY = {
     message: '안녕하세요! 프로젝트 관련하여 이야기 나눠보고 싶어서 연락드립니다...',
   },
   submitIdle: '메시지 보내기',
+  submitSending: '전송 중...',
   submitDone: '전송 완료',
+  submitSuccess: '메시지가 전송되었습니다. 확인 후 연락드릴게요.',
+  submitError: '전송에 실패했습니다. 잠시 후 다시 시도해주세요.',
+  configMissing: 'Formspree 주소가 설정되지 않았습니다. VITE_FORMSPREE_ENDPOINT를 확인해주세요.',
   doneTimeout: 2500,
 }
