@@ -9,6 +9,46 @@
   }
 }
 
+// 레이아웃 공간을 차지하지 않는 앵커 (height:0). 캔버스는 absolute로 경계에 오버레이.
+.section-decor-anchor {
+  position: relative;
+  height: 0;
+  z-index: 0;
+}
+
+.section-decor-canvas {
+  position: absolute;
+  top: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.section-decor-right {
+  right: 0;
+}
+
+.section-decor-left {
+  left: 0;
+}
+
+:root[data-theme='light'] .section-decor-canvas {
+  opacity: 0.45;
+}
+
+// 모바일: 숨기지 않고 비슷한 위치에 작게. inline px를 덮어쓰기 위해 !important.
+@media (max-width: 720px) {
+  .section-decor-canvas {
+    width: 150px !important;
+    height: 150px !important;
+    opacity: 0.5;
+  }
+
+  :root[data-theme='light'] .section-decor-canvas {
+    opacity: 0.4;
+  }
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(34px);
