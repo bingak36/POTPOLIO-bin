@@ -1,5 +1,4 @@
 export const HERO = {
-  badges: ['경복대학교'],
   name: '송현빈',
   cursor: '_',
   role: 'Fullstack Developer',

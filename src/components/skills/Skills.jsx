@@ -17,7 +17,7 @@ export default function Skills() {
               </div>
               {s.desc && <p className="skill-desc">{s.desc}</p>}
               <div className="skill-items">
-                {s.items.map((it) => (
+                {(s.items || []).map((it) => (
                   <span key={it} className="chip">{it}</span>
                 ))}
               </div>

@@ -54,7 +54,7 @@ export default function Project() {
                     </ul>
                   )}
                   <div className="project-tags">
-                    {p.tags.map((t) => (
+                    {(p.tags || []).map((t) => (
                       <span key={t} className="chip">{t}</span>
                     ))}
                   </div>

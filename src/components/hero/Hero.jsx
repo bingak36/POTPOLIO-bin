@@ -1,16 +1,17 @@
 import { Link } from 'react-router-dom'
+import { lazy, Suspense } from 'react'
 import './Hero.scss'
 import { HERO } from '../../utill/Hero'
+
+const Hero3D = lazy(() => import('./Hero3D'))
 
 export default function Hero() {
   return (
     <section id="top" className="hero">
+      <Suspense fallback={null}>
+        <Hero3D />
+      </Suspense>
       <div className="container hero-inner">
-        <div className="hero-badges">
-          {HERO.badges.map((b) => (
-            <span key={b} className="chip">{b}</span>
-          ))}
-        </div>
         <h1 className="hero-name">
           {HERO.name}<span className="cursor">{HERO.cursor}</span>
         </h1>

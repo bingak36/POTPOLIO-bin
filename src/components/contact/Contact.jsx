@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import './Contact.scss'
 import { CONTACT_INFO, CONTACT_COPY } from '../../utill/Contact'
 import SectionHeading from '../sectionHeading/SectionHeading'
@@ -8,6 +8,9 @@ export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const [status, setStatus] = useState('idle')
   const formspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT
+  const resetTimer = useRef(null)
+
+  useEffect(() => () => clearTimeout(resetTimer.current), [])
 
   const onChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value })
@@ -49,7 +52,7 @@ export default function Contact() {
 
       setStatus('sent')
       setForm({ name: '', email: '', subject: '', message: '' })
-      setTimeout(() => setStatus('idle'), CONTACT_COPY.doneTimeout)
+      resetTimer.current = setTimeout(() => setStatus('idle'), CONTACT_COPY.doneTimeout)
     } catch {
       setStatus('error')
     }

@@ -4,6 +4,8 @@ import './Header.scss'
 import { NAV } from '../../utill/Header'
 
 const THEME_KEY = 'portfolio-theme'
+// Header.scss의 $bp-md(720px)와 동일 기준. 모바일 메뉴 표시/자동 닫기 경계.
+const MOBILE_QUERY = '(max-width: 720px)'
 
 function getInitialTheme() {
   const saved = localStorage.getItem(THEME_KEY)
@@ -37,9 +39,9 @@ export default function Header() {
   }, [])
 
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 721px)')
+    const media = window.matchMedia(MOBILE_QUERY)
     const closeDesktopMenu = (event) => {
-      if (event.matches) setOpen(false)
+      if (!event.matches) setOpen(false)
     }
 
     media.addEventListener('change', closeDesktopMenu)

@@ -2,6 +2,23 @@
 
 .sub-projects { padding-top: 0; }
 
+.sub-projects-more {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sub-projects-more-btn {
+  text-decoration: none;
+}
+
+.sub-projects-more-hint {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
 .sub-projects-desc {
   text-align: center;
   font-size: 13px;

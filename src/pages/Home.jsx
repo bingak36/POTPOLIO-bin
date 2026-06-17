@@ -12,7 +12,7 @@ export default function Home() {
       <About />
       <Skills />
       <Project />
-      <SubProjects />
+      <SubProjects limit={8} />
       <Contact />
     </>
   )

@@ -1,6 +1,6 @@
 export const PROJECT_THUMBNAILS = {
   p1: '/main-pro-no1.png',
-  p3: '/picstory-img.png',
+  p3: '/miri-eat.png',
 }
 
 export const DEFAULT_PROJECTS = [
@@ -12,18 +12,18 @@ export const DEFAULT_PROJECTS = [
     actions: ['GitHub', 'Demo'],
     tags: ['Next.js'],
     gradient: 'linear-gradient(135deg, #1c283f, #8f2637)',
-    link: '',
+    link: 'https://tocobo-clone-ver-tesla-copy.vercel.app',
     thumbnail: PROJECT_THUMBNAILS.p1,
   },
   {
     id: 'p3',
-    category: '개인 프로젝트',
-    title: 'Picstory',
-    desc: '로그인과 글쓰기가 가능한 Spring Boot 시연용 프로젝트 입니다.',
-    actions: ['GitHub', 'Spring boot'],
-    tags: ['Next.js'],
+    category: '풀스택 프로젝트',
+    title: 'Storyteller',
+    desc: '카카오 OAuth 로그인으로 오늘 먹은 식사를 사진(S3)과 함께 기록하는 풀스택 식단 다이어리 서비스입니다. Spring Boot REST API와 React SPA를 Docker Compose로 묶어 배포했습니다.',
+    actions: ['GitHub', 'Live'],
+    tags: ['Spring Boot', 'React', 'MySQL', 'AWS S3', 'Docker'],
     gradient: 'linear-gradient(135deg, #341052, #8d6bff)',
-    link: '',
+    link: 'http://www.storyteller.r-e.kr/',
     thumbnail: PROJECT_THUMBNAILS.p3,
   },
 ]
