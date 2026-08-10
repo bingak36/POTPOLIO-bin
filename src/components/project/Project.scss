@@ -22,7 +22,7 @@
 
   &:first-child {
     grid-column: 1 / -1;
-    grid-template-columns: minmax(360px, 0.92fr) 1.08fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     min-height: 460px;
   }
 
@@ -258,7 +258,7 @@
 
   .project-card:first-child {
     grid-column: auto;
-    grid-template-columns: minmax(280px, 42%) 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
