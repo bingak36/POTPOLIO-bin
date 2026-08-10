@@ -19,45 +19,70 @@
   color: var(--text-dim);
 }
 
-.sub-projects-desc {
-  text-align: center;
-  font-size: 13px;
-  color: var(--text-dim);
-  margin: -28px 0 36px;
-}
-
 .sub-projects-grid {
+  counter-reset: sub-module;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
 }
 
 .sub-project-item {
+  counter-increment: sub-module;
   display: flex;
   flex-direction: column;
   gap: 18px;
-  min-height: 240px;
+  min-height: 260px;
   padding: 24px;
   color: inherit;
   text-decoration: none;
   transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    border-top: 1px solid var(--accent-2);
+    border-right: 1px solid var(--accent-2);
+    opacity: 0.4;
+  }
+
+  &::before {
+    content: 'SUB / 0' counter(sub-module);
+    color: var(--accent-2);
+    @include v.technical-label;
+  }
 
   &.is-link {
     cursor: pointer;
 
     &:hover {
       transform: translateY(-2px);
-      border-color: var(--accent, #8d6bff);
+      border-color: var(--accent);
+
+      .sub-project-open {
+        color: var(--bg);
+        background: var(--accent-2);
+        border-color: var(--accent-2);
+        transform: translate(2px, -2px);
+      }
+
+      .sub-project-icon {
+        border-color: var(--accent-2);
+        box-shadow: 0 0 18px var(--accent-glow);
+      }
     }
 
     &:focus-visible {
-      outline: 2px solid var(--accent, #8d6bff);
-      outline-offset: 2px;
+      @include v.focus-ring;
     }
   }
 
   h4 {
-    font-size: 17px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 16px;
     font-weight: 800;
     letter-spacing: -0.3px;
   }
@@ -70,6 +95,14 @@
   }
 }
 
+.sub-project-open {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  @include v.square-action;
+}
+
 .sub-project-head {
   display: flex;
   flex-direction: column;
@@ -78,26 +111,13 @@
 }
 
 .sub-project-icon {
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--chip-bg);
-  border-radius: v.$radius-sm;
-  font-size: 20px;
-  flex-shrink: 0;
+  @include v.icon-frame;
 }
 
 .sub-project-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-
-  .chip {
-    font-size: 12px;
-    padding: 4px 10px;
-  }
 }
 
 .sub-project-soon {

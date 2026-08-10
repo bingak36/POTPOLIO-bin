@@ -26,4 +26,4 @@ export const SECTION_HEADINGS = {
   },
 }
 
-export const getSectionEyebrow = ({ number, label }) => `${number} · ${label}`
+export const getSectionEyebrow = ({ number, label }) => `${number} / ${label}`

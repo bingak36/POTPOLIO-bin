@@ -1,16 +1,50 @@
 @use '../../styles/variables' as v;
 
 .skills-grid {
+  counter-reset: skill-module;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
 .skill-card {
+  counter-increment: skill-module;
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding: 20px;
+
+  &::before {
+    content: 'MODULE / 0' counter(skill-module);
+    color: var(--accent-2);
+    @include v.technical-label;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: -1px;
+    bottom: -1px;
+    width: 42px;
+    height: 1px;
+    background: var(--accent-2);
+    box-shadow: 0 0 12px var(--accent-glow);
+    transition: width 0.28s ease;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+
+    &::after {
+      width: 88px;
+    }
+
+    .skill-icon {
+      color: var(--accent-2);
+      border-color: var(--accent-2);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+  }
 }
 
 .skill-head {
@@ -19,20 +53,15 @@
   gap: 10px;
 
   h3 {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.04em;
   }
 }
 
 .skill-icon {
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--chip-bg);
-  border-radius: v.$radius-sm;
-  font-size: 16px;
+  @include v.icon-frame;
 }
 
 .skill-items {

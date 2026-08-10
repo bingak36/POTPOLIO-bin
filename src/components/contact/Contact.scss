@@ -1,17 +1,9 @@
 @use '../../styles/variables' as v;
 
-.contact-sub {
-  text-align: center;
-  color: var(--text-dim);
-  font-size: 13px;
-  margin-top: -28px;
-  margin-bottom: 36px;
-}
-
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
-  gap: 18px;
+  gap: 20px;
 }
 
 .contact-info {
@@ -25,17 +17,32 @@
   align-items: center;
   gap: 12px;
   padding: 14px 18px;
+
+  &::before {
+    content: '+';
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    color: var(--accent);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  transition: transform 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateX(4px);
+    border-color: var(--border-2);
+
+    .info-icon {
+      color: var(--accent-2);
+      border-color: var(--accent-2);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+  }
 }
 
 .info-icon {
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--chip-bg);
-  border-radius: v.$radius-sm;
-  font-size: 14px;
+  @include v.icon-frame;
 }
 
 .info-label {
@@ -43,6 +50,8 @@
   font-size: 11px;
   color: var(--text-muted);
   margin-bottom: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
 }
 
 .info-value {
@@ -56,23 +65,35 @@
   gap: 14px;
   padding: 24px;
 
+  &::before {
+    content: 'TRANSMISSION / CONTACT_FORM';
+    color: var(--accent-2);
+    @include v.technical-label;
+  }
+
   span {
     font-size: 12px;
     color: var(--text-dim);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.04em;
   }
 
   input, textarea {
     background: var(--bg-2);
     border: 1px solid var(--border);
-    border-radius: v.$radius-sm;
+    border-radius: 0;
     padding: 10px 12px;
     font-size: 13px;
     color: var(--text);
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
     resize: vertical;
 
-    &:focus { border-color: var(--accent); }
+    &:focus {
+      border-color: var(--accent);
+      background: var(--card-2);
+      box-shadow: inset 3px 0 0 var(--accent-2);
+    }
   }
 
   .btn {

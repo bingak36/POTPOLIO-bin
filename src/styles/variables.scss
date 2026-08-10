@@ -1,24 +1,25 @@
 // Color tokens
-$bg: #0a0f1f;
-$bg-2: #0e1530;
-$card: #111a36;
-$card-2: #14204a;
-$border: #1f2a52;
-$border-2: #2a386a;
-$text: #e6ecff;
-$text-dim: #9aa6c8;
-$text-muted: #6b7596;
-$accent: #6c8cff;
-$accent-2: #8d6bff;
-$accent-glow: rgba(108, 140, 255, 0.35);
-$chip-bg: #18234d;
-$shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+$bg: #06111d;
+$bg-2: #081827;
+$card: #091b2b;
+$card-2: #0c2438;
+$border: #173d5a;
+$border-2: #2f78a7;
+$text: #d8edff;
+$text-dim: #88abc8;
+$text-muted: #577793;
+$accent: #48a9ff;
+$accent-2: #70dcff;
+$accent-glow: rgba(72, 169, 255, 0.28);
+$chip-bg: #0b2840;
+$shadow: 0 18px 48px rgba(0, 7, 15, 0.3);
+$font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
 // Layout
-$container-max: 1080px;
-$radius-sm: 8px;
-$radius-md: 10px;
-$radius-lg: 14px;
+$container-max: 1240px;
+$radius-sm: 2px;
+$radius-md: 3px;
+$radius-lg: 4px;
 
 // Breakpoints
 $bp-sm: 540px;
@@ -28,14 +29,56 @@ $bp-xl: 1024px;
 
 // Mixins
 @mixin focus-ring {
-  outline: 2px solid $accent;
-  outline-offset: 2px;
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
 }
 
 @mixin card-base {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: $radius-lg;
+}
+
+@mixin technical-label($size: 10px, $tracking: 0.09em) {
+  font-family: $font-mono;
+  font-size: $size;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: $tracking;
+  text-transform: uppercase;
+}
+
+@mixin icon-frame($size: 32px, $font-size: 16px) {
+  width: $size;
+  height: $size;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border-2);
+  border-radius: 0;
+  color: var(--text);
+  background: var(--chip-bg);
+  font-size: $font-size;
+  line-height: 1;
+  transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@mixin square-action($size: 32px) {
+  width: $size;
+  height: $size;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border-2);
+  border-radius: 0;
+  color: var(--accent-2);
+  background: var(--bg-2);
+  font-family: $font-mono;
+  font-size: 15px;
+  line-height: 1;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 // Runtime CSS custom properties (for `var(--name)` usage in any file)
@@ -56,27 +99,33 @@ $bp-xl: 1024px;
   --chip-bg: #{$chip-bg};
   --shadow: #{$shadow};
   --header-bg: rgba(10, 15, 31, 0.72);
-  --body-glow-1: rgba(141, 107, 255, 0.18);
-  --body-glow-2: rgba(108, 140, 255, 0.18);
+  --body-glow-1: rgba(37, 129, 207, 0.13);
+  --body-glow-2: rgba(69, 205, 255, 0.1);
+  --blueprint-grid: rgba(72, 169, 255, 0.07);
+  --blueprint-grid-strong: rgba(72, 169, 255, 0.13);
+  --panel-code: #70dcff;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f5f7ff;
-  --bg-2: #edf2ff;
-  --card: #ffffff;
-  --card-2: #edf3ff;
-  --border: #d8e2ff;
-  --border-2: #aebff0;
-  --text: #10172f;
-  --text-dim: #4f5f82;
-  --text-muted: #7a86a4;
-  --accent: #3768e8;
-  --accent-2: #a33fe0;
-  --accent-glow: rgba(55, 104, 232, 0.22);
-  --chip-bg: #eef4ff;
-  --shadow: 0 14px 34px rgba(37, 54, 104, 0.14);
-  --header-bg: rgba(245, 247, 255, 0.82);
-  --body-glow-1: rgba(163, 63, 224, 0.14);
-  --body-glow-2: rgba(55, 104, 232, 0.16);
+  --bg: #eaf4fa;
+  --bg-2: #dfeef6;
+  --card: #f7fbfe;
+  --card-2: #e8f4fa;
+  --border: #a9c9dc;
+  --border-2: #4d8eb8;
+  --text: #0b2b42;
+  --text-dim: #385f79;
+  --text-muted: #69869a;
+  --accent: #006cae;
+  --accent-2: #009bbb;
+  --accent-glow: rgba(0, 108, 174, 0.18);
+  --chip-bg: #e0f0f8;
+  --shadow: 0 18px 42px rgba(20, 67, 96, 0.12);
+  --header-bg: rgba(234, 244, 250, 0.88);
+  --body-glow-1: rgba(0, 108, 174, 0.08);
+  --body-glow-2: rgba(0, 155, 187, 0.08);
+  --blueprint-grid: rgba(0, 108, 174, 0.08);
+  --blueprint-grid-strong: rgba(0, 108, 174, 0.14);
+  --panel-code: #006cae;
 }

@@ -22,8 +22,9 @@ export default function SubProjects({ limit }) {
                 href={p.repo || undefined}
                 target={p.repo ? '_blank' : undefined}
                 rel={p.repo ? 'noopener noreferrer' : undefined}
-                aria-label={p.repo ? `${p.title} 배포 사이트 열기` : undefined}
+                aria-label={p.repo ? `${p.title} 프로젝트 열기` : undefined}
               >
+                <span className="sub-project-open" aria-hidden="true">↗</span>
                 <div className="sub-project-head">
                   <span className="sub-project-icon">{p.icon}</span>
                   <h4>{p.title}</h4>
