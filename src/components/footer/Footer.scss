@@ -15,6 +15,11 @@
   color: var(--text-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: 0.04em;
+
+  &::before {
+    content: 'EOF /';
+    color: var(--accent-2);
+  }
 }
 
 .footer-links {

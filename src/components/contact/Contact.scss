@@ -34,6 +34,13 @@
     color: var(--accent);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
+
+  transition: transform 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateX(4px);
+    border-color: var(--border-2);
+  }
 }
 
 .info-icon {
@@ -91,10 +98,14 @@
     font-size: 13px;
     color: var(--text);
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
     resize: vertical;
 
-    &:focus { border-color: var(--accent); }
+    &:focus {
+      border-color: var(--accent);
+      background: var(--card-2);
+      box-shadow: inset 3px 0 0 var(--accent-2);
+    }
   }
 
   .btn {

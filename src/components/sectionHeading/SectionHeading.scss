@@ -1,4 +1,5 @@
 .section-heading {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(150px, 0.35fr) 1fr;
   align-items: end;
@@ -8,6 +9,17 @@
   border-top: 1px solid var(--border-2);
   border-bottom: 1px solid var(--border);
   text-align: left;
+}
+
+.section-heading::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 96px;
+  height: 1px;
+  background: var(--accent-2);
+  box-shadow: 0 0 14px var(--accent-glow);
 }
 
 .section-heading-eyebrow {

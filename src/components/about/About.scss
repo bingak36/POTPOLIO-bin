@@ -21,6 +21,20 @@
   overflow: hidden;
   background: var(--bg-2);
 
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 2;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
+    box-shadow: 0 0 18px var(--accent-glow);
+    animation: portrait-scan 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
   &::after {
     content: 'PORTRAIT / SOURCE_01';
     position: absolute;
@@ -50,6 +64,18 @@
   height: 100%;
   object-fit: cover;
   filter: saturate(0.82) contrast(1.04);
+  transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.25, 1), filter 0.3s ease;
+}
+
+.about-photo:hover .about-photo-img {
+  transform: scale(1.025);
+  filter: saturate(0.95) contrast(1.06);
+}
+
+@keyframes portrait-scan {
+  0%, 100% { transform: translateY(0); opacity: 0; }
+  15%, 85% { opacity: 0.7; }
+  50% { transform: translateY(420px); opacity: 0.9; }
 }
 
 .about-content {
@@ -92,6 +118,11 @@
     right: 10px;
     color: var(--accent);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  &:hover {
+    border-color: var(--border-2);
+    transform: translateY(-2px);
   }
 }
 
@@ -142,4 +173,11 @@
 @media (max-width: v.$bp-md) {
   .about-grid { grid-template-columns: 1fr; }
   .about-meta { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-photo::before {
+    animation: none;
+    opacity: 0;
+  }
 }
