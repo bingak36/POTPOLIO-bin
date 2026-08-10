@@ -46,6 +46,7 @@ export default function Project() {
                     ))}
                   </div>
                   <p>{p.desc}</p>
+                  {p.role && <p className="project-role">{p.role}</p>}
                   {p.highlights?.length > 0 && (
                     <ul className="project-highlights">
                       {p.highlights.map((item) => (
