@@ -28,9 +28,10 @@
 
   &:not(:first-child) {
     grid-template-columns: 1fr;
+    grid-template-rows: clamp(260px, 20vw, 280px) auto;
 
     .project-thumb {
-      min-height: 260px;
+      min-height: 0;
     }
   }
 
@@ -241,17 +242,23 @@
     grid-column: auto;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .project-card:not(:first-child) {
+    grid-template-rows: clamp(280px, 42vw, 360px) auto;
+  }
 }
 
 @media (max-width: v.$bp-sm) {
   .project-card,
-  .project-card:first-child {
+  .project-card:first-child,
+  .project-card:not(:first-child) {
     grid-template-columns: 1fr;
+    grid-template-rows: 250px auto;
     min-height: 0;
   }
 
   .project-thumb {
-    min-height: 250px;
+    min-height: 0;
   }
 
   .project-body {
