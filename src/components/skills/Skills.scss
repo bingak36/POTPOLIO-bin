@@ -17,9 +17,7 @@
   &::before {
     content: 'MODULE / 0' counter(skill-module);
     color: var(--accent-2);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 10px;
-    letter-spacing: 0.09em;
+    @include v.technical-label;
   }
 
   &::after {
@@ -63,16 +61,7 @@
 }
 
 .skill-icon {
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--chip-bg);
-  border: 1px solid var(--border-2);
-  border-radius: 0;
-  font-size: 16px;
-  transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  @include v.icon-frame;
 }
 
 .skill-items {

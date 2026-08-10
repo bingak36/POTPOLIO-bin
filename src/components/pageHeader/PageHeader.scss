@@ -12,9 +12,7 @@
     top: 34px;
     left: 6vw;
     color: var(--accent-2);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 10px;
-    letter-spacing: 0.1em;
+    @include v.technical-label(10px, 0.1em);
   }
 
   h1 {

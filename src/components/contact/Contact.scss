@@ -1,13 +1,5 @@
 @use '../../styles/variables' as v;
 
-.contact-sub {
-  text-align: center;
-  color: var(--text-dim);
-  font-size: 13px;
-  margin-top: -28px;
-  margin-bottom: 36px;
-}
-
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
@@ -40,19 +32,17 @@
   &:hover {
     transform: translateX(4px);
     border-color: var(--border-2);
+
+    .info-icon {
+      color: var(--accent-2);
+      border-color: var(--accent-2);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
   }
 }
 
 .info-icon {
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--chip-bg);
-  border: 1px solid var(--border-2);
-  border-radius: 0;
-  font-size: 14px;
+  @include v.icon-frame;
 }
 
 .info-label {
@@ -78,9 +68,7 @@
   &::before {
     content: 'TRANSMISSION / CONTACT_FORM';
     color: var(--accent-2);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 10px;
-    letter-spacing: 0.09em;
+    @include v.technical-label;
   }
 
   span {

@@ -19,13 +19,6 @@
   color: var(--text-dim);
 }
 
-.sub-projects-desc {
-  text-align: center;
-  font-size: 13px;
-  color: var(--text-dim);
-  margin: -28px 0 36px;
-}
-
 .sub-projects-grid {
   counter-reset: sub-module;
   display: grid;
@@ -59,9 +52,7 @@
   &::before {
     content: 'SUB / 0' counter(sub-module);
     color: var(--accent-2);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 10px;
-    letter-spacing: 0.09em;
+    @include v.technical-label;
   }
 
   &.is-link {
@@ -69,7 +60,7 @@
 
     &:hover {
       transform: translateY(-2px);
-      border-color: var(--accent, #8d6bff);
+      border-color: var(--accent);
 
       .sub-project-open {
         color: var(--bg);
@@ -85,8 +76,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--accent, #8d6bff);
-      outline-offset: 2px;
+      @include v.focus-ring;
     }
   }
 
@@ -110,17 +100,7 @@
   top: 20px;
   right: 20px;
   z-index: 2;
-  width: 30px;
-  height: 30px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  background: var(--bg-2);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 14px;
-  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  @include v.square-action;
 }
 
 .sub-project-head {
@@ -131,28 +111,13 @@
 }
 
 .sub-project-icon {
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--chip-bg);
-  border: 1px solid var(--border-2);
-  border-radius: 0;
-  font-size: 20px;
-  flex-shrink: 0;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  @include v.icon-frame;
 }
 
 .sub-project-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-
-  .chip {
-    font-size: 12px;
-    padding: 4px 10px;
-  }
 }
 
 .sub-project-soon {
