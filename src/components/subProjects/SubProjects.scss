@@ -27,20 +27,30 @@
 }
 
 .sub-projects-grid {
+  counter-reset: sub-module;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
 }
 
 .sub-project-item {
+  counter-increment: sub-module;
   display: flex;
   flex-direction: column;
   gap: 18px;
-  min-height: 240px;
+  min-height: 260px;
   padding: 24px;
   color: inherit;
   text-decoration: none;
   transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+
+  &::before {
+    content: 'SUB / 0' counter(sub-module);
+    color: var(--accent-2);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: 0.09em;
+  }
 
   &.is-link {
     cursor: pointer;
@@ -57,7 +67,8 @@
   }
 
   h4 {
-    font-size: 17px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 16px;
     font-weight: 800;
     letter-spacing: -0.3px;
   }
@@ -84,7 +95,8 @@
   align-items: center;
   justify-content: center;
   background: var(--chip-bg);
-  border-radius: v.$radius-sm;
+  border: 1px solid var(--border-2);
+  border-radius: 0;
   font-size: 20px;
   flex-shrink: 0;
 }

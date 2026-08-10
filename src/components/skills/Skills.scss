@@ -1,16 +1,26 @@
 @use '../../styles/variables' as v;
 
 .skills-grid {
+  counter-reset: skill-module;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
 .skill-card {
+  counter-increment: skill-module;
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding: 20px;
+
+  &::before {
+    content: 'MODULE / 0' counter(skill-module);
+    color: var(--accent-2);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    letter-spacing: 0.09em;
+  }
 }
 
 .skill-head {
@@ -19,8 +29,10 @@
   gap: 10px;
 
   h3 {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.04em;
   }
 }
 
@@ -31,7 +43,8 @@
   align-items: center;
   justify-content: center;
   background: var(--chip-bg);
-  border-radius: v.$radius-sm;
+  border: 1px solid var(--border-2);
+  border-radius: 0;
   font-size: 16px;
 }
 
